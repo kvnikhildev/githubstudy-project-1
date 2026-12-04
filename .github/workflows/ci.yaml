@@ -17,7 +17,7 @@ jobs:
       - name: health check 
         run: |
           sleep 5 
-          curl https://localhost:5000/health
+          curl http://localhost:5000/health
 
 
 
