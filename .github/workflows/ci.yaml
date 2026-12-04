@@ -9,10 +9,10 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Build docker image
-        run: docker build -t flusk-app:v${{github.job}}.0.0 . 
+        run: docker build -t flusk-app:v${{github.run_id}}.0.0 . 
       
       - name: run container
-        run: docker run -d -p 5000:5000 --name flusk-container flusk-app:v${{github.job}}.0.0
+        run: docker run -d -p 5000:5000 --name flusk-container flusk-app:v${{github.run_id}}.0.0
 
       - name: health check 
         run: |
