@@ -14,7 +14,10 @@ jobs:
       - name: run container
         run: docker run -d -p 5000:5000 --name flusk-container flusk-app:v${{github.job}}.0.0
 
-
+      - name: health check 
+        run: |
+          sleep 5 
+          curl https://localhost:5000/health
 
 
 
