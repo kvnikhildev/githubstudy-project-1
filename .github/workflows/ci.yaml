@@ -4,10 +4,10 @@ on: push
 jobs:
   ci-jobs:
     runs-on: ubuntu-latest
-      
+      @@
     steps:
       - name: checkout
-        uses: action/checkout@v7
+        uses: actions/checkout@v7
 
       - name: Build docker image
         run: docker build -t flusk-app:v${{github.job}}.0.0 . 
