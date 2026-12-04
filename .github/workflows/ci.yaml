@@ -1,0 +1,21 @@
+name: python_application
+on: push
+
+jobs:
+  ci-jobs:
+    runs-on: ubuntu-latest
+      
+    steps:
+      - name: checkout
+        uses: action/checkout@v7
+
+      - name: Build docker image
+        run: docker build -t flusk-app:v${{github.job}}.0.0 . 
+      
+      - name: run container
+        run: docker run -d -p 5000:5000 --name flusk-container flusk-app:v${{github.job}}.0.0
+
+
+
+
+
